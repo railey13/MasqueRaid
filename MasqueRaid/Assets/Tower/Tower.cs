@@ -21,6 +21,7 @@ public class Tower : MonoBehaviour
     private float _fireRate;
 
     private float _nextFireTime;
+    private float _projectileSizeMultiplier = 1f;
 
     public float Damage { get { return _damage; } }
     public float Range { get { return _range; } }
@@ -64,7 +65,9 @@ public class Tower : MonoBehaviour
             {
                 Vector2 direction = (_target.position - _firePoint.position).normalized;
                 GameObject bullet = Instantiate(_bulletPrefab, _firePoint.position, Quaternion.identity);
-                bullet.GetComponent<Bullet1>().Shoot(direction);
+                Bullet1 bulletScript = bullet.GetComponent<Bullet1>();
+                bulletScript.SetProjectileSize(_projectileSizeMultiplier);
+                bulletScript.Shoot(direction);
             }
         }
     
@@ -110,20 +113,44 @@ public class Tower : MonoBehaviour
             Debug.Log("Not enough resources!");
         }
     }
-
     private void ApplylevelStats()
     {
         TowerLevelData temp;
         temp = _towerLevelData.TowerLevels[_currentLevel];
 
-        _damage = temp.Damage;
+        float damageBonus = 0f;
+        float fireRateBonus = 0f;
+
+
+        if (PlayerEquipment.Instance != null &&
+            PlayerEquipment.Instance.EquippedMask != null)
+        {
+            damageBonus = PlayerEquipment.Instance.EquippedMask.DamagePercentage;
+        }
+      
+        if (PlayerEquipment.Instance != null &&
+            PlayerEquipment.Instance.EquippedMask != null)
+        {
+            fireRateBonus = PlayerEquipment.Instance.EquippedMask.FireRatePercentage;
+        }
+        float projectileSizeBonus = 0f;
+
+        if (PlayerEquipment.Instance != null &&
+            PlayerEquipment.Instance.EquippedMask != null)
+        {
+            projectileSizeBonus = PlayerEquipment.Instance.EquippedMask.ProjectileSizePercentage;
+        }
+
+        _projectileSizeMultiplier = 1f + projectileSizeBonus / 100f;
+        _damage = Mathf.RoundToInt(temp.Damage * (1f + damageBonus / 100f));
+        Debug.Log("Tower Damage with Mask Bonus: " + _damage);
+
         _towerHealth = temp.Health;
         _range = temp.Range;
-        _fireRate = temp.FireRate;
+        _fireRate = temp.FireRate * (1f + fireRateBonus / 100f);
 
         _spriteRenderer.sprite = temp.Sprite;
     }
-
     public int CurrentLevel { get { return _currentLevel + 1; } }
 
 
