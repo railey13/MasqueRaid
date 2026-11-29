@@ -28,6 +28,10 @@ public class Bullet1 : MonoBehaviour
             Destroy(gameObject);
         }
     }
+    public void SetProjectileSize(float sizeMultiplier)
+    {
+        transform.localScale *= sizeMultiplier;
+    }
 
 
 
