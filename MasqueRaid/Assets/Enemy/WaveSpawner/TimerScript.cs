@@ -20,7 +20,7 @@ public class TimerScript : MonoBehaviour
     private float remainingTime = 10;
 
     //PUBLIC VARIABLES
-    public int waveCounter = 0;
+    public int waveCounter;
 
     void Awake()
     {
@@ -42,7 +42,12 @@ public class TimerScript : MonoBehaviour
         int minutes = Mathf.FloorToInt(elapsedTime / 60);
         int seconds = Mathf.FloorToInt(elapsedTime % 60);
 
-        waveCounter = (Mathf.FloorToInt(elapsedTime / waveTime) + 1);
+        waveCounter = Mathf.FloorToInt(elapsedTime / waveTime) + 1;
+
+        if(waveCounter <= 0)
+        {
+            waveCounter = 0;
+        }
 
         timerText.text = string.Format("{0:00}:{1:00}", minutes, seconds); //always enabled
         waveCounterText.text = string.Format("Wave: {0}", waveCounter);
