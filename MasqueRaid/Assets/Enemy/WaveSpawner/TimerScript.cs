@@ -18,6 +18,7 @@ public class TimerScript : MonoBehaviour
     //PRIVATE VARIABLES
     private float elapsedTime; //time+
     private float remainingTime = 10;
+    private bool finalWave;
 
     //PUBLIC VARIABLES
     public int waveCounter;
@@ -26,11 +27,18 @@ public class TimerScript : MonoBehaviour
     {
         remainingTime = waveTime;
         newWaveTimerText.enabled = false;
+        finalWave = false;
     }
 
     public int returnWaveCounter()
     {
         return waveCounter;
+    }
+
+    public bool isFinalWave()
+    {
+        return finalWave;
+
     }
 
     // Update is called once per frame
@@ -55,6 +63,7 @@ public class TimerScript : MonoBehaviour
         if (waveCounter >= waveNum)
         {
             waveCounter = waveNum; //cap it permanently to waveNum
+            finalWave = true;
 
             waveCounterText.color = Color.red;
             waveCounterText.text = "Final Wave";
