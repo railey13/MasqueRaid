@@ -22,7 +22,7 @@ public class WaveSpawner : MonoBehaviour
 
     //PRIVATE VARIABLES
     //Timer
-    private GameObject timer;
+    [SerializeField] GameObject timer;
     private TimerScript timerScript;
     private int waveTimer;
     private float nextSpawnTime;
@@ -32,13 +32,15 @@ public class WaveSpawner : MonoBehaviour
     private int currentWaveNum;
 
     //Enemy Counting
+    private int enemyCounter;
     private bool canSpawn = true;
 
     //Enemy Counter UI
-    //[SerializeField] TextMeshProUGUI enemyCounterText;
+    [SerializeField] TextMeshProUGUI enemyCounterText;
 
     private void Start()
     {
+        enemyCounter = 0;
         timerScript = timer.GetComponent<TimerScript>();
     }
 
@@ -71,18 +73,24 @@ public class WaveSpawner : MonoBehaviour
 
         waveTimer = timerScript.returnWaveCounter();
 
-        /*
         GameObject[] totalEnemies = GameObject.FindGameObjectsWithTag("Enemy");
-        int enemyCounter = totalEnemies.Length;
+        enemyCounter = totalEnemies.Length;
         enemyCounterText.text = string.Format("Enemies Left: {0}", enemyCounter);
-        */
 
         /*
          * should guarantee that next wave activates REGARDLESS of how many enemies
          * in the current wave are still alive
         */
+        if (currentWaveNum < waveTimer)
+        {
+            currentWaveNum++;
+            SpawnWave();
 
-        currentWaveNum++;
+            if (timerScript.isFinalWave())
+            {
+                currentWaveNum = waveTimer;
 
+            }
+        }
     }
 }
