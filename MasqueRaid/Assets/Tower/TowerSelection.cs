@@ -5,11 +5,22 @@ using UnityEngine.InputSystem;
 public class TowerSelection : MonoBehaviour
 {
     private Tower _selectedTower;
-    [SerializeField] private GameObject _towerUpgradePanel;
+    [SerializeField] private GameObject _towerMenuPanel;
     [SerializeField] private TextMeshProUGUI _towerInfo;
+
+    private TowerUpgrade _towerUpgrade;
+    private TowerRepair _towerRepair;
+    private HealthBar _towerHealthBar;
+
+    public void Awake() {
+        _towerUpgrade = GetComponent<TowerUpgrade>();
+        _towerRepair = GetComponent<TowerRepair>();
+        _towerHealthBar = GetComponent<HealthBar>();
+    }
+    
     private void Start()
     {
-        _towerUpgradePanel.SetActive(false);
+        _towerMenuPanel.SetActive(false);
     }
     private void Update()
     {
@@ -30,38 +41,40 @@ public class TowerSelection : MonoBehaviour
         if (hit.collider != null) {
             Tower tower = hit.collider.transform.root.GetComponent<Tower>();
             if (tower != null) {
-                Debug.Log("Text reference: " + _towerInfo);
-                Debug.Log("Selected tower: " + _selectedTower);
-
                 _selectedTower = tower;
                 _towerInfo.text = "Tower - Lvl. " + _selectedTower.CurrentLevel;
-                _towerUpgradePanel.SetActive(true);
-                Debug.Log("Selected Tower: " + _selectedTower.name);
+                _towerMenuPanel.SetActive(true);
+                _towerUpgrade.UpdateUpgradeGUI(_selectedTower);
+                _towerRepair.UpdateRepairGUI(_selectedTower);
 
+                _towerHealthBar.Initialize(_selectedTower.MaxHealth, _selectedTower.Health);
+                Time.timeScale = 0f; 
             }
         }
     }
 
     public void UpgradeSelectedTower()
     {
-        if (_selectedTower != null)
-        {
-            _selectedTower.UpgradeTower();
+        if (_selectedTower != null) { 
+            _towerUpgrade.UpgradeTower();
             Debug.Log("Upgraded Tower: " + _selectedTower.name);
             _selectedTower = null;
-           
+            CloseWindow();
         }
     }
 
     public void RepairSelectedTower() {
         if (_selectedTower != null) {
-            //_selectedTower.RepairTower();
+            _towerRepair.RepairTower();
             Debug.Log("Repaired Tower: " + _selectedTower.name);
+            _selectedTower = null;
+            CloseWindow();
         }
     }
 
     public void CloseWindow() {
-        _towerUpgradePanel.SetActive(false);
+        _towerMenuPanel.SetActive(false);
+        Time.timeScale = 1f;
     }
 }
 

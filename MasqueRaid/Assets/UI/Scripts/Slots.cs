@@ -8,6 +8,11 @@ public class Slots : MonoBehaviour  {
     [SerializeField] private Text _amountText;
     [SerializeField] private ScriptableDrops _droppedMaterial;
 
+    public void Awake() {
+        _itemIcon.enabled = false;
+        _amountText.enabled = false;
+    }
+
     public int GetAmount() {
         return _itemAmount;
     }

@@ -2,10 +2,10 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-public class Player : MonoBehaviour {
+public class Player : MonoBehaviour, ITakeDamage {
     [Header("Attributes")]
-    [SerializeField] private float _playerMaxHealth = 50f;
-    [SerializeField] private float _playerHealth = 50f;
+    [SerializeField] private int _playerMaxHealth = 50;
+    [SerializeField] private int _playerHealth = 50;
     [SerializeField] private float _fireRate = 0.5f;
     [SerializeField] private float _projectileDmg = 1f;
 
@@ -23,8 +23,9 @@ public class Player : MonoBehaviour {
     private PlayerMovement _playerMovement;
     private bool _isFiring = false;
     private float _nextFireTime = 0f;
-    public float PlayerMaxHealth { get { return _playerMaxHealth; } }
-    public float PlayerHealth { get { return _playerHealth; } set { _playerHealth = value; } }
+
+    public int PlayerMaxHealth { get { return _playerMaxHealth; } }
+    public int PlayerHealth { get { return _playerHealth; } set { _playerHealth = value; } }
 
     private void Awake() {
         _inputActions = new PlayerAction();
@@ -59,7 +60,8 @@ public class Player : MonoBehaviour {
 
     public void TakeDamage(float damage)
     {
-        _playerHealth -= damage;
+        _playerHealth -= Mathf.CeilToInt(damage);
+
         _healthBar.SetHealth(_playerHealth);
         if (_playerHealth <= 0)
         {
