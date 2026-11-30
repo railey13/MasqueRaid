@@ -52,7 +52,7 @@ public class EnemyProjectile_Script : MonoBehaviour
         //    Destroy(gameObject);
         //}
 
-        ITakeDamage hittable = collision.gameObject.GetComponent<ITakeDamage>();
+        ITakeDamage hittable = collision.gameObject.GetComponentInParent<ITakeDamage>();
 
         if (hittable != null) {
             hittable.TakeDamage(bulletDamage);
