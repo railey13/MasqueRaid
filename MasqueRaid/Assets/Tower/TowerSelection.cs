@@ -9,10 +9,11 @@ public class TowerSelection : MonoBehaviour
     [SerializeField] private TextMeshProUGUI _towerInfo;
 
     private TowerUpgrade _towerUpgrade;
-    //private TowerRepair _towerRepair;
+    private TowerRepair _towerRepair;
 
     public void Awake() {
         _towerUpgrade = GetComponent<TowerUpgrade>();
+        _towerRepair = GetComponent<TowerRepair>();
     }
     
     private void Start()
@@ -42,7 +43,7 @@ public class TowerSelection : MonoBehaviour
                 _towerInfo.text = "Tower - Lvl. " + _selectedTower.CurrentLevel;
                 _towerMenuPanel.SetActive(true);
                 _towerUpgrade.UpdateUpgradeGUI(_selectedTower);
-                //_towerRepair.UpdateRepairGUI(tower);
+                _towerRepair.UpdateRepairGUI(_selectedTower);
             }
         }
     }
@@ -59,8 +60,10 @@ public class TowerSelection : MonoBehaviour
 
     public void RepairSelectedTower() {
         if (_selectedTower != null) {
-            //_selectedTower.RepairTower();
+            _towerRepair.RepairTower();
             Debug.Log("Repaired Tower: " + _selectedTower.name);
+            _selectedTower = null;
+            _towerMenuPanel.SetActive(false);
         }
     }
 

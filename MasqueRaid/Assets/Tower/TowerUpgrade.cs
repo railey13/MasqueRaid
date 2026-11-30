@@ -1,4 +1,3 @@
-using NUnit.Framework;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -70,7 +69,7 @@ public class TowerUpgrade : MonoBehaviour {
         if (_tower.CurrentLevel >= _tower.TowerLevelData.TowerLevels.Length)
             return;
 
-        TowerLevelData nextLevel = _tower.TowerLevelData.TowerLevels[_tower.CurrentLevel - 1];
+        TowerLevelData nextLevel = _tower.TowerLevelData.TowerLevels[_tower.CurrentLevel];
 
         if (Inventory.Instance.HasEnoughResources(nextLevel.UpgradeCosts)) {
             Debug.Log("Enough resources!");
@@ -82,15 +81,18 @@ public class TowerUpgrade : MonoBehaviour {
                     cost.ResourceAmount
                 );
             }
+
+            _tower.UpdateTotalResourceConsumed(nextLevel.UpgradeCosts);
+
             _tower.CurrentLevel++;
 
             //Debug.Log("New Tower Level: " + CurrentLevel);
 
             _tower.ApplyLevelStats();
+            //UpdateUpgradeGUI(_tower);
         }
         else {
             Debug.Log("Not enough resources!");
         }
     }
-
 }

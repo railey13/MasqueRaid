@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Tower : MonoBehaviour
@@ -24,21 +25,36 @@ public class Tower : MonoBehaviour
     private float _nextFireTime;
     private float _projectileSizeMultiplier = 1f;
 
+    private Dictionary<ResourceType, ResourceCost> _totalResourceConsumed = new Dictionary<ResourceType, ResourceCost>();
+
     public float Damage { get { return _damage; } }
     public float Range { get { return _range; } }
     public float FireRate { get { return _fireRate; } }
-    public float _TowerMaxHealth { get { return _towerMaxHealth; } }
-    public float _TowerHealth { get { return _towerHealth; } }
+    public int MaxHealth { get { return _towerMaxHealth; } }
+    public int Health { get { return _towerHealth; } }
     public int CurrentLevel { get { return _currentLevel; } set { _currentLevel = value; } }
-
     public TowerData TowerLevelData { get { return _towerLevelData; } }
+    public Dictionary<ResourceType, ResourceCost> TotalResourceConsumed { get { return _totalResourceConsumed; } }
 
 
     private void Start()
     {
         _spriteRenderer = GetComponent<SpriteRenderer>();
+        UpdateTotalResourceConsumed(_towerLevelData.ConstructionCosts);
         ApplyLevelStats();
     }
+
+    public void UpdateTotalResourceConsumed(ResourceCost[] costs) {
+        foreach (ResourceCost cost in costs) {
+            if (_totalResourceConsumed.ContainsKey(cost.ResourceMaterial._resourceType)) {
+                _totalResourceConsumed[cost.ResourceMaterial._resourceType].ResourceAmount += cost.ResourceAmount;
+            }
+            else {
+                _totalResourceConsumed.Add(cost.ResourceMaterial._resourceType, cost);
+            }
+        }
+    }
+
     private void FindTarget()
     {
         Collider2D[] enemiesInRange = Physics2D.OverlapCircleAll(transform.position, _range);
