@@ -95,6 +95,8 @@ public class TowerRepair : MonoBehaviour {
             }
 
             _tower.ApplyLevelStats();
+            _tower.RepairToMaxHealth();
+
             //UpdateRepairGUI(_tower);
         }
         else {

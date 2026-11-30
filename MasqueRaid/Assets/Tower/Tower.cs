@@ -10,7 +10,7 @@ public class Tower : MonoBehaviour, ITakeDamage
     [SerializeField] private GameObject _bulletPrefab;
     private int _damage;
     private SpriteRenderer _spriteRenderer;
-    private int _towerMaxHealth;
+    private int _towerMaxHealth = 0;
     private int _towerHealth;
 
 
@@ -50,7 +50,7 @@ public class Tower : MonoBehaviour, ITakeDamage
                 _totalResourceConsumed[cost.ResourceMaterial._resourceType].ResourceAmount += cost.ResourceAmount;
             }
             else {
-                _totalResourceConsumed.Add(cost.ResourceMaterial._resourceType, cost);
+                _totalResourceConsumed.Add(cost.ResourceMaterial._resourceType, new ResourceCost(cost.ResourceMaterial, cost.ResourceAmount));
             }
         }
     }
@@ -131,12 +131,25 @@ public class Tower : MonoBehaviour, ITakeDamage
         _damage = Mathf.RoundToInt(temp.Damage * (1f + damageBonus / 100f));
         Debug.Log("Tower Damage with Mask Bonus: " + _damage);
 
+        int oldMaxHealth = _towerMaxHealth;
         _towerMaxHealth = temp.Health;
-        _towerHealth = _towerMaxHealth;
+
+        if (oldMaxHealth <= 0) { // when the tower is first created, set health to max health
+            _towerHealth = _towerMaxHealth;
+        }
+        else { // keep the percentage of health after upgrading
+            float healthPercentage = (float)_towerHealth / oldMaxHealth;
+            _towerHealth = Mathf.RoundToInt(_towerMaxHealth * healthPercentage);
+        }
+
         _range = temp.Range;
         _fireRate = temp.FireRate * (1f + fireRateBonus / 100f);
 
         _spriteRenderer.sprite = temp.Sprite;
+    }
+
+    public void RepairToMaxHealth() {
+        _towerHealth = _towerMaxHealth;
     }
 
     public void TakeDamage(float damage) {
