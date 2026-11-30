@@ -9,12 +9,13 @@ public class Tower : MonoBehaviour
     [SerializeField] private GameObject _bulletPrefab;
     private int _damage;
     private SpriteRenderer _spriteRenderer;
+    private int _towerMaxHealth;
     private int _towerHealth;
 
 
     [Header("Tower Level Data")]
     [SerializeField] private TowerData _towerLevelData;
-    private int _currentLevel = 0;
+    private int _currentLevel = 1; 
 
     private Transform _target;
 
@@ -25,14 +26,18 @@ public class Tower : MonoBehaviour
 
     public float Damage { get { return _damage; } }
     public float Range { get { return _range; } }
-    public float FireRate { get { return _fireRate; } } 
+    public float FireRate { get { return _fireRate; } }
+    public float _TowerMaxHealth { get { return _towerMaxHealth; } }
     public float _TowerHealth { get { return _towerHealth; } }
+    public int CurrentLevel { get { return _currentLevel; } set { _currentLevel = value; } }
+
+    public TowerData TowerLevelData { get { return _towerLevelData; } }
 
 
     private void Start()
     {
         _spriteRenderer = GetComponent<SpriteRenderer>();
-        ApplylevelStats();
+        ApplyLevelStats();
     }
     private void FindTarget()
     {
@@ -79,44 +84,12 @@ public class Tower : MonoBehaviour
         Gizmos.DrawWireSphere(transform.position, _range);
     }
 
-    public void UpgradeTower()
-    {
-        Debug.Log("UpgradeTower method was called!");
-        Debug.Log("Current Level: " + _currentLevel);
-        Debug.Log("Total Levels: " + _towerLevelData.TowerLevels.Length);
-        if (_currentLevel + 1 >= _towerLevelData.TowerLevels.Length)
-            return;
+    
 
-        TowerLevelData nextLevel =
-            _towerLevelData.TowerLevels[_currentLevel + 1];
-
-        if (Inventory.Instance.HasEnoughResources(nextLevel.UpgradeCosts))
-        {
-            Debug.Log("Enough resources!");
-
-           
-            // Consume upgrade costs here
-            foreach (ResourceCost cost in nextLevel.UpgradeCosts)
-            {
-                Inventory.Instance.ConsumeItem(
-                    cost.ResourceMaterial,
-                    cost.ResourceAmount
-                );
-            }
-            _currentLevel++;
-            Debug.Log("New Tower Level: " + CurrentLevel);
-
-            ApplylevelStats();
-        }
-        else
-        {
-            Debug.Log("Not enough resources!");
-        }
-    }
-    private void ApplylevelStats()
+    public void ApplyLevelStats()
     {
         TowerLevelData temp;
-        temp = _towerLevelData.TowerLevels[_currentLevel];
+        temp = _towerLevelData.TowerLevels[_currentLevel - 1];
 
         float damageBonus = 0f;
         float fireRateBonus = 0f;
@@ -151,8 +124,6 @@ public class Tower : MonoBehaviour
 
         _spriteRenderer.sprite = temp.Sprite;
     }
-    public int CurrentLevel { get { return _currentLevel + 1; } }
-
 
     private void Update()
     {
