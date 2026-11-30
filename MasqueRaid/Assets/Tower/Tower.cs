@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Tower : MonoBehaviour
+public class Tower : MonoBehaviour, ITakeDamage
 {
     [Header("Targeting")]
     private float _range;
@@ -94,13 +94,10 @@ public class Tower : MonoBehaviour
     
     }
 
-    private void OnDrawGizmosSelected()
-    {
+    private void OnDrawGizmosSelected() {
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(transform.position, _range);
-    }
-
-    
+    }    
 
     public void ApplyLevelStats()
     {
@@ -134,11 +131,20 @@ public class Tower : MonoBehaviour
         _damage = Mathf.RoundToInt(temp.Damage * (1f + damageBonus / 100f));
         Debug.Log("Tower Damage with Mask Bonus: " + _damage);
 
-        _towerHealth = temp.Health;
+        _towerMaxHealth = temp.Health;
+        _towerHealth = _towerMaxHealth;
         _range = temp.Range;
         _fireRate = temp.FireRate * (1f + fireRateBonus / 100f);
 
         _spriteRenderer.sprite = temp.Sprite;
+    }
+
+    public void TakeDamage(float damage) {
+        _towerHealth -= Mathf.CeilToInt(damage);
+
+        if (_towerHealth <= 0) {
+            Destroy(gameObject);
+        }
     }
 
     private void Update()
@@ -146,4 +152,6 @@ public class Tower : MonoBehaviour
         FindTarget();
         Shoot();
     }
+
+
 }

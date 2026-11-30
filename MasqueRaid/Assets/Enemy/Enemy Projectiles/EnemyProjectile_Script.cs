@@ -45,10 +45,17 @@ public class EnemyProjectile_Script : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.gameObject.CompareTag("Player"))
-        {
-            collision.gameObject.GetComponent<Player>().TakeDamage(bulletDamage);
-            //collision.gameObject.GetComponent<Player>().PlayerHealth -= bulletDamage;
+        //if (collision.gameObject.CompareTag("Player"))
+        //{
+        //    collision.gameObject.GetComponent<Player>().TakeDamage(bulletDamage);
+        //    //collision.gameObject.GetComponent<Player>().PlayerHealth -= bulletDamage;
+        //    Destroy(gameObject);
+        //}
+
+        ITakeDamage hittable = collision.gameObject.GetComponent<ITakeDamage>();
+
+        if (hittable != null) {
+            hittable.TakeDamage(bulletDamage);
             Destroy(gameObject);
         }
     }

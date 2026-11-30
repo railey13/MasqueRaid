@@ -10,10 +10,12 @@ public class TowerSelection : MonoBehaviour
 
     private TowerUpgrade _towerUpgrade;
     private TowerRepair _towerRepair;
+    private HealthBar _towerHealthBar;
 
     public void Awake() {
         _towerUpgrade = GetComponent<TowerUpgrade>();
         _towerRepair = GetComponent<TowerRepair>();
+        _towerHealthBar = GetComponent<HealthBar>();
     }
     
     private void Start()
@@ -44,6 +46,9 @@ public class TowerSelection : MonoBehaviour
                 _towerMenuPanel.SetActive(true);
                 _towerUpgrade.UpdateUpgradeGUI(_selectedTower);
                 _towerRepair.UpdateRepairGUI(_selectedTower);
+
+                _towerHealthBar.Initialize(_selectedTower.MaxHealth, _selectedTower.Health);
+                Time.timeScale = 0f; 
             }
         }
     }
@@ -54,7 +59,7 @@ public class TowerSelection : MonoBehaviour
             _towerUpgrade.UpgradeTower();
             Debug.Log("Upgraded Tower: " + _selectedTower.name);
             _selectedTower = null;
-            _towerMenuPanel.SetActive(false);
+            CloseWindow();
         }
     }
 
@@ -63,12 +68,13 @@ public class TowerSelection : MonoBehaviour
             _towerRepair.RepairTower();
             Debug.Log("Repaired Tower: " + _selectedTower.name);
             _selectedTower = null;
-            _towerMenuPanel.SetActive(false);
+            CloseWindow();
         }
     }
 
     public void CloseWindow() {
         _towerMenuPanel.SetActive(false);
+        Time.timeScale = 1f;
     }
 }
 
