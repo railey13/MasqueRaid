@@ -13,7 +13,7 @@ public class TowerUpgrade : MonoBehaviour {
 
     private Tower _tower;
 
-    public void UpdateUpgradeGUI(Tower tower) {
+    public void UpdateUpgradeUI(Tower tower) {
         _tower = tower;
 
         foreach (GameObject row in _upgradeRequirements)

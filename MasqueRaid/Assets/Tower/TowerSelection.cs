@@ -45,7 +45,7 @@ public class TowerSelection : MonoBehaviour
                 _selectedTower = tower;
                 _towerInfo.text = "Tower - Lvl. " + _selectedTower.CurrentLevel;
                 _towerMenuPanel.SetActive(true);
-                UpdateTowerGUI();
+                UpdateTowerUI();
 
                 _towerHealthBar.Initialize(_selectedTower.MaxHealth, _selectedTower.Health);
                 Time.timeScale = 0f; 
@@ -58,7 +58,7 @@ public class TowerSelection : MonoBehaviour
         if (_selectedTower != null) { 
             _towerUpgrade.UpgradeTower();
             Debug.Log("Upgraded Tower: " + _selectedTower.name);
-            UpdateTowerGUI();
+            UpdateTowerUI();
 
             //CloseWindow();
         }
@@ -68,15 +68,15 @@ public class TowerSelection : MonoBehaviour
         if (_selectedTower != null) {
             _towerRepair.RepairTower();
             Debug.Log("Repaired Tower: " + _selectedTower.name);
-            UpdateTowerGUI();
+            UpdateTowerUI();
 
             //CloseWindow();
         }
     }
 
-    private void UpdateTowerGUI() {
-        _towerUpgrade.UpdateUpgradeGUI(_selectedTower);
-        _towerRepair.UpdateRepairGUI(_selectedTower);
+    private void UpdateTowerUI() {
+        _towerUpgrade.UpdateUpgradeUI(_selectedTower);
+        _towerRepair.UpdateRepairUI(_selectedTower);
     }
 
     public void CloseWindow() {

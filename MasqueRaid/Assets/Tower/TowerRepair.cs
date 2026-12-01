@@ -14,7 +14,7 @@ public class TowerRepair : MonoBehaviour {
     private Tower _tower;
     private List<ResourceCost> _repairCost = new List<ResourceCost>();
 
-    public void UpdateRepairGUI(Tower tower) {
+    public void UpdateRepairUI(Tower tower) {
         _tower = tower;
 
         foreach (GameObject row in _repairRequirements)

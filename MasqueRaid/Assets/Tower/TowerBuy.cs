@@ -7,17 +7,17 @@ public class TowerBuy : MonoBehaviour {
     [SerializeField] private TowerData _tower2;
 
     public void BuildTower1() {
-        if (Inventory.Instance.HasEnoughResources(_tower1.ConstructionCosts)) {
-            Inventory.Instance.ConsumeItem(_tower1.ConstructionCosts[0].ResourceMaterial, _tower1.ConstructionCosts[0].ResourceAmount);
-            Instantiate(_tower1.TowerPrefab, _towerSpawnLocation.position, Quaternion.identity);
-        }
+        BuildTower(_tower1);
     }
 
     public void BuildTower2() {
-        if (Inventory.Instance.HasEnoughResources(_tower2.ConstructionCosts)) {
-            Inventory.Instance.ConsumeItem(_tower2.ConstructionCosts[0].ResourceMaterial, _tower2.ConstructionCosts[0].ResourceAmount);
-            Instantiate(_tower2.TowerPrefab, _towerSpawnLocation.position, Quaternion.identity);
-        }
+        BuildTower(_tower2);
     }
 
+    private void BuildTower(TowerData tower) {
+        if (Inventory.Instance.HasEnoughResources(tower.ConstructionCosts)) {
+            Inventory.Instance.ConsumeResources(tower.ConstructionCosts);
+            Instantiate(tower.TowerPrefab, _towerSpawnLocation.position, Quaternion.identity);
+        }
+    }
 }

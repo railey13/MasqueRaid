@@ -28,8 +28,9 @@ public class Inventory : MonoBehaviour {
     }
 
     public void DebugAddResource() {
-        AddItem(wood, 99);
         AddItem(stone, 99);
+        AddItem(wood, 99);
+       
     }
 
     public void AddItem(ScriptableDrops item, int amount) {
