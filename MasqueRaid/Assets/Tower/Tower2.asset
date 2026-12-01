@@ -21,7 +21,7 @@ MonoBehaviour:
   _towerLevels:
   - _damage: 2
     _health: 50
-    _range: 4
+    _range: 20
     _fireRate: 2
     _upgradeCosts:
     - _material: {fileID: 11400000, guid: 0fd0fa736b5fdd7479ff997b80811696, type: 2}
