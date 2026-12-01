@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Bullet1 : MonoBehaviour
+public class Bullet1 : MonoBehaviour, IProjectile
 {
     [SerializeField] private float _speed = 5f;
     [SerializeField] private float _lifespan = 3f;
@@ -13,12 +13,13 @@ public class Bullet1 : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
     }
 
-   public void Shoot(Vector2 direction)
+    public void Shoot(Transform target)
     {
+        Vector2 direction = ((Vector2)target.position - rb.position).normalized;
+
         rb.linearVelocity = direction * _speed;
         Destroy(gameObject, _lifespan);
     }
-
     void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag(_enemyTag))

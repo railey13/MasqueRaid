@@ -84,11 +84,14 @@ public class Tower : MonoBehaviour, ITakeDamage
             _nextFireTime = Time.time + 1f / _fireRate;
             if (_target != null)
             {
-                Vector2 direction = (_target.position - _firePoint.position).normalized;
+               
                 GameObject bullet = Instantiate(_bulletPrefab, _firePoint.position, Quaternion.identity);
-                Bullet1 bulletScript = bullet.GetComponent<Bullet1>();
-                bulletScript.SetProjectileSize(_projectileSizeMultiplier);
-                bulletScript.Shoot(direction);
+               
+
+                IProjectile projectile = bullet.GetComponent<IProjectile>();
+
+                projectile.SetProjectileSize(_projectileSizeMultiplier);
+                projectile.Shoot(_target);
             }
         }
     
