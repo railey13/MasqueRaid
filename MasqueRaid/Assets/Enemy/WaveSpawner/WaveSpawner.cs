@@ -13,6 +13,7 @@ public class Wave
     public float spawnInterval;
 
 }
+public enum spawnState { WAITING, SPAWNING, COUNTING };
 
 public class WaveSpawner : MonoBehaviour
 {
@@ -29,7 +30,9 @@ public class WaveSpawner : MonoBehaviour
 
     //Wave Counting
     private Wave currentWave;
-    private int currentWaveNum;
+    private int currentWaveNum = 0;
+    private float waveCountdown;
+    private bool finalWave;
 
     //Enemy Counting
     private int enemyCounter;
@@ -38,14 +41,25 @@ public class WaveSpawner : MonoBehaviour
     //Enemy Counter UI
     [SerializeField] TextMeshProUGUI enemyCounterText;
 
+    //SpawnState enum
+    private spawnState state = spawnState.COUNTING; //instantiate to COUNTING
+
     private void Start()
     {
         enemyCounter = 0;
+        finalWave = false;
+
         timerScript = timer.GetComponent<TimerScript>();
+
+        waveCountdown = timerScript.returnWaveTime();
     }
 
     void SpawnWave()
     {
+        //can convert into coroutine
+        //this needs a lock
+        state = spawnState.SPAWNING;
+
         if (canSpawn && nextSpawnTime < Time.time)
         {
             GameObject randomEnemy = currentWave.enemyTypes[Random.Range(0, currentWave.enemyTypes.Length)]; //this doesn't work
@@ -63,7 +77,34 @@ public class WaveSpawner : MonoBehaviour
             }
         }
 
+        state = spawnState.WAITING;
+
     }
+    
+    /*
+    IEnumerator SpawnWaveRoutine()
+    {
+        state = spawnState.SPAWNING;
+
+        GameObject randomEnemy = currentWave.enemyTypes[Random.Range(0, currentWave.enemyTypes.Length)]; //this doesn't work
+        Transform randomPoint = spawnPoints[Random.Range(0, spawnPoints.Length)]; //this works
+        Instantiate(randomEnemy, randomPoint.position, Quaternion.identity);
+
+        currentWave.noOfEnemies--;
+        //variety in enemy spawn rate per wave
+        nextSpawnTime = Time.time + currentWave.spawnInterval;
+
+        //limiting spawn interval for each wave to specified number of enemies
+        if (currentWave.noOfEnemies == 0)
+        {
+            canSpawn = false;
+        }
+
+        state = spawnState.WAITING;
+
+        yield break;
+    }
+    */
 
     // Update is called once per frame
     void Update()
@@ -72,6 +113,7 @@ public class WaveSpawner : MonoBehaviour
         SpawnWave();
 
         waveTimer = timerScript.returnWaveCounter();
+        finalWave = timerScript.isFinalWave();
 
         GameObject[] totalEnemies = GameObject.FindGameObjectsWithTag("Enemy");
         enemyCounter = totalEnemies.Length;
@@ -81,16 +123,21 @@ public class WaveSpawner : MonoBehaviour
          * should guarantee that next wave activates REGARDLESS of how many enemies
          * in the current wave are still alive
         */
-        if (currentWaveNum < waveTimer)
+        if (currentWaveNum < waveTimer && waveCountdown <= 0)
         {
-            currentWaveNum++;
-            SpawnWave();
-
-            if (timerScript.isFinalWave())
+            if(finalWave != true)
+            {
+                currentWaveNum++;
+                SpawnWave();
+            }
+            else
             {
                 currentWaveNum = waveTimer;
-
             }
+
+            waveCountdown -= Time.deltaTime;
+
         }
     }
+
 }

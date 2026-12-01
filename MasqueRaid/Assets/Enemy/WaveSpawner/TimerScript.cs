@@ -5,7 +5,7 @@ using UnityEngine;
 using TMPro;
 
 public class TimerScript : MonoBehaviour
-{
+ {
     //TEXT SERIALIZABLE
     [SerializeField] TextMeshProUGUI timerText;
     [SerializeField] TextMeshProUGUI waveCounterText;
@@ -32,7 +32,12 @@ public class TimerScript : MonoBehaviour
 
     public int returnWaveCounter()
     {
-        return waveCounter;
+        return waveCounter + 1;
+    }
+
+    public float returnWaveTime()
+    {
+        return waveTime;
     }
 
     public bool isFinalWave()
@@ -50,7 +55,7 @@ public class TimerScript : MonoBehaviour
         int minutes = Mathf.FloorToInt(elapsedTime / 60);
         int seconds = Mathf.FloorToInt(elapsedTime % 60);
 
-        waveCounter = Mathf.FloorToInt(elapsedTime / waveTime) + 1;
+        waveCounter = Mathf.FloorToInt(elapsedTime / waveTime);
 
         if(waveCounter <= 0)
         {
@@ -58,7 +63,7 @@ public class TimerScript : MonoBehaviour
         }
 
         timerText.text = string.Format("{0:00}:{1:00}", minutes, seconds); //always enabled
-        waveCounterText.text = string.Format("Wave: {0}", waveCounter);
+        waveCounterText.text = string.Format("Wave: {0}", waveCounter + 1);
 
         if (waveCounter >= waveNum)
         {

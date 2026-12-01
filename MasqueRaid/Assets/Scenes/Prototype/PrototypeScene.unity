@@ -83094,24 +83094,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaveSpawner
   waves:
-  - noOfEnemies: 2
-    enemyTypes:
-    - {fileID: 8300841658070518982, guid: 300a0119a92efcc45add2536e368d4d1, type: 3}
-    spawnInterval: 3
   - noOfEnemies: 5
     enemyTypes:
-    - {fileID: 6422480836046651442, guid: fe0c38878e45c1a49ba26507df9229ec, type: 3}
-    spawnInterval: 5
+    - {fileID: 8300841658070518982, guid: 300a0119a92efcc45add2536e368d4d1, type: 3}
+    spawnInterval: 15
   - noOfEnemies: 8
     enemyTypes:
-    - {fileID: 8300841658070518982, guid: 300a0119a92efcc45add2536e368d4d1, type: 3}
     - {fileID: 6422480836046651442, guid: fe0c38878e45c1a49ba26507df9229ec, type: 3}
-    spawnInterval: 10
-  - noOfEnemies: 10
+    spawnInterval: 12
+  - noOfEnemies: 12
     enemyTypes:
     - {fileID: 8300841658070518982, guid: 300a0119a92efcc45add2536e368d4d1, type: 3}
     - {fileID: 6422480836046651442, guid: fe0c38878e45c1a49ba26507df9229ec, type: 3}
     spawnInterval: 10
+  - noOfEnemies: 15
+    enemyTypes:
+    - {fileID: 8300841658070518982, guid: 300a0119a92efcc45add2536e368d4d1, type: 3}
+    - {fileID: 6422480836046651442, guid: fe0c38878e45c1a49ba26507df9229ec, type: 3}
+    spawnInterval: 8
   - noOfEnemies: 1
     enemyTypes:
     - {fileID: 6422480836046651442, guid: fe0c38878e45c1a49ba26507df9229ec, type: 3}
