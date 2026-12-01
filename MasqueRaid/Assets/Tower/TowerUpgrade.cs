@@ -89,7 +89,7 @@ public class TowerUpgrade : MonoBehaviour {
             //Debug.Log("New Tower Level: " + CurrentLevel);
 
             _tower.ApplyLevelStats();
-            //UpdateUpgradeGUI(_tower);
+            UpdateUpgradeGUI(_tower);
         }
         else {
             Debug.Log("Not enough resources!");

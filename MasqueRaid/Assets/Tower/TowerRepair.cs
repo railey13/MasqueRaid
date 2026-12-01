@@ -9,6 +9,7 @@ public class TowerRepair : MonoBehaviour {
     [SerializeField] private TextMeshProUGUI _repairDetail;
     [SerializeField] private Button _repairButton;
     [SerializeField] private List<GameObject> _repairRequirements = new List<GameObject>();
+    [SerializeField] private HealthBar _healthbar;
 
     private Tower _tower;
     private List<ResourceCost> _repairCost = new List<ResourceCost>();
@@ -96,8 +97,9 @@ public class TowerRepair : MonoBehaviour {
 
             _tower.ApplyLevelStats();
             _tower.RepairToMaxHealth();
+            _healthbar.Initialize(_tower.MaxHealth, _tower.Health);
 
-            //UpdateRepairGUI(_tower);
+            UpdateRepairGUI(_tower);
         }
         else {
             Debug.Log("Not enough resources!");
