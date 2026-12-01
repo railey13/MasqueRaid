@@ -98,8 +98,6 @@ public class TowerRepair : MonoBehaviour {
             _tower.ApplyLevelStats();
             _tower.RepairToMaxHealth();
             _healthbar.Initialize(_tower.MaxHealth, _tower.Health);
-
-            UpdateRepairGUI(_tower);
         }
         else {
             Debug.Log("Not enough resources!");

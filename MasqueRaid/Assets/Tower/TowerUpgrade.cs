@@ -9,6 +9,7 @@ public class TowerUpgrade : MonoBehaviour {
     [SerializeField] private TextMeshProUGUI _upgradeDetail;
     [SerializeField] private Button _upgradeButton;
     [SerializeField] private List<GameObject> _upgradeRequirements = new List<GameObject>();
+    [SerializeField] private HealthBar _healthbar;
 
     private Tower _tower;
 
@@ -89,7 +90,7 @@ public class TowerUpgrade : MonoBehaviour {
             //Debug.Log("New Tower Level: " + CurrentLevel);
 
             _tower.ApplyLevelStats();
-            UpdateUpgradeGUI(_tower);
+            _healthbar.Initialize(_tower.MaxHealth, _tower.Health);
         }
         else {
             Debug.Log("Not enough resources!");
