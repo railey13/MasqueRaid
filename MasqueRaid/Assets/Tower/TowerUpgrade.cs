@@ -43,7 +43,7 @@ public class TowerUpgrade : MonoBehaviour {
             $"Max HP: {currentLevelData.Health} -> {nextLevelData.Health}\n" +
             $"Damage: {currentLevelData.Damage} -> {nextLevelData.Damage}\n" +
             $"Range: {currentLevelData.Range} -> {nextLevelData.Range}\n" +
-            $"Fire Rate: {currentLevelData.FireRate} -> {nextLevelData.FireRate}\n";
+            $"Fire Rate: {currentLevelData.FireRate}/s -> {nextLevelData.FireRate}/s\n";
 
         ResourceCost[] cost = nextLevelData.UpgradeCosts;
 
