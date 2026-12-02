@@ -68,5 +68,8 @@ TagManager:
   - name: Tower
     uniqueID: 485491047
     locked: 0
+  - name: Shield
+    uniqueID: 322147969
+    locked: 0
   m_RenderingLayers:
   - Default
