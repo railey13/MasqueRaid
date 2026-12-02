@@ -19,19 +19,31 @@ MonoBehaviour:
   _towerLevels:
   - _damage: 3
     _health: 50
-    _range: 3
+    _range: 5
     _fireRate: 1
     _upgradeCosts:
     - _material: {fileID: 11400000, guid: 0fd0fa736b5fdd7479ff997b80811696, type: 2}
       _amount: 4
     _sprite: {fileID: -8718737289477315493, guid: 24e95218f1b943347a64aa2313bfeb9d, type: 3}
   - _damage: 3
-    _health: 65
-    _range: 3
-    _fireRate: 0.9
+    _health: 75
+    _range: 10
+    _fireRate: 1.2
     _upgradeCosts:
     - _material: {fileID: 11400000, guid: 0fd0fa736b5fdd7479ff997b80811696, type: 2}
       _amount: 4
     - _material: {fileID: 11400000, guid: ba5c875648d36f14e9d55f9856cf6953, type: 2}
       _amount: 2
+    _sprite: {fileID: 8957324059118975939, guid: fc5c992dfc6984044ab77e6dce1061b4, type: 3}
+  - _damage: 3
+    _health: 100
+    _range: 15
+    _fireRate: 1.2
+    _upgradeCosts:
+    - _material: {fileID: 11400000, guid: 0fd0fa736b5fdd7479ff997b80811696, type: 2}
+      _amount: 4
+    - _material: {fileID: 11400000, guid: ba5c875648d36f14e9d55f9856cf6953, type: 2}
+      _amount: 3
+    - _material: {fileID: 11400000, guid: 0bd979fc92025394aa1a68861eb37b1f, type: 2}
+      _amount: 4
     _sprite: {fileID: 8957324059118975939, guid: fc5c992dfc6984044ab77e6dce1061b4, type: 3}

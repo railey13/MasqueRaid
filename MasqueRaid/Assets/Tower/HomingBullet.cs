@@ -30,7 +30,7 @@ public class HomingBullet : MonoBehaviour, IProjectile
     {
         if (_target == null)
         {
-            Destroy(gameObject);
+            //Destroy(gameObject);
             return;
         }
 
