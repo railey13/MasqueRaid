@@ -64,6 +64,13 @@ public class TowerUpgrade : MonoBehaviour {
                 }
             }
         }
+
+        if (Inventory.Instance.HasEnoughResources(_tower.TowerLevelData.TowerLevels[_tower.CurrentLevel].UpgradeCosts)) {
+            _upgradeButton.interactable = true;
+        } 
+        else {
+            _upgradeButton.interactable = false;    
+        }
     }
 
     public void UpgradeTower() {

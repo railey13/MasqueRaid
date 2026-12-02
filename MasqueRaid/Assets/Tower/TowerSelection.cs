@@ -57,7 +57,7 @@ public class TowerSelection : MonoBehaviour
     {
         if (_selectedTower != null) { 
             _towerUpgrade.UpgradeTower();
-            Debug.Log("Upgraded Tower: " + _selectedTower.name);
+            //Debug.Log("Upgraded Tower: " + _selectedTower.name);
             UpdateTowerUI();
 
             //CloseWindow();
@@ -67,7 +67,7 @@ public class TowerSelection : MonoBehaviour
     public void RepairSelectedTower() {
         if (_selectedTower != null) {
             _towerRepair.RepairTower();
-            Debug.Log("Repaired Tower: " + _selectedTower.name);
+            //Debug.Log("Repaired Tower: " + _selectedTower.name);
             UpdateTowerUI();
 
             //CloseWindow();
