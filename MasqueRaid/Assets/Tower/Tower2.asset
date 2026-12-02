@@ -19,7 +19,7 @@ MonoBehaviour:
     _amount: 2
   _towerPrefab: {fileID: 4284278536397596909, guid: e813139dbfaea884ca352b1c15de71f6, type: 3}
   _towerLevels:
-  - _damage: 2
+  - _damage: 1
     _health: 50
     _range: 20
     _fireRate: 2
@@ -29,13 +29,25 @@ MonoBehaviour:
     - _material: {fileID: 11400000, guid: ba5c875648d36f14e9d55f9856cf6953, type: 2}
       _amount: 2
     _sprite: {fileID: 21300000, guid: af44b838e74a6481b8e4c615bdbdd0af, type: 3}
-  - _damage: 2
+  - _damage: 1
     _health: 60
-    _range: 4
-    _fireRate: 1.5
+    _range: 20
+    _fireRate: 2
     _upgradeCosts:
     - _material: {fileID: 11400000, guid: 0fd0fa736b5fdd7479ff997b80811696, type: 2}
       _amount: 4
     - _material: {fileID: 11400000, guid: ba5c875648d36f14e9d55f9856cf6953, type: 2}
       _amount: 4
+    _sprite: {fileID: 21300000, guid: af44b838e74a6481b8e4c615bdbdd0af, type: 3}
+  - _damage: 1
+    _health: 60
+    _range: 20
+    _fireRate: 2.5
+    _upgradeCosts:
+    - _material: {fileID: 11400000, guid: 0fd0fa736b5fdd7479ff997b80811696, type: 2}
+      _amount: 4
+    - _material: {fileID: 11400000, guid: ba5c875648d36f14e9d55f9856cf6953, type: 2}
+      _amount: 4
+    - _material: {fileID: 11400000, guid: 0bd979fc92025394aa1a68861eb37b1f, type: 2}
+      _amount: 3
     _sprite: {fileID: 21300000, guid: af44b838e74a6481b8e4c615bdbdd0af, type: 3}

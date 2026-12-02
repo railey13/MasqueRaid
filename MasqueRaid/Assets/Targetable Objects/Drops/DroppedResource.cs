@@ -25,5 +25,6 @@ public class DroppedResource : MonoBehaviour {
 
 public enum ResourceType { 
     Log,
-    Stone
+    Stone,
+    ScrapMetal
 }

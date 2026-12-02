@@ -31,7 +31,7 @@ public class TowerRepair : MonoBehaviour {
             $"HP: {_tower.Health} -> {currentLevelData.Health}\n" +
             $"Damage: {_tower.Damage}\n" +
             $"Range: {_tower.Range} -> {currentLevelData.Range}\n" +
-            $"Fire Rate: {_tower.FireRate} -> {currentLevelData.FireRate}\n";
+            $"Fire Rate: {_tower.FireRate}/s -> {currentLevelData.FireRate}/s\n";
 
         if (!DetermineRepairCost()) {
             _repairButton.interactable = false;

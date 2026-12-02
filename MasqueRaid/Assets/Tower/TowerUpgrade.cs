@@ -43,7 +43,7 @@ public class TowerUpgrade : MonoBehaviour {
             $"Max HP: {currentLevelData.Health} -> {nextLevelData.Health}\n" +
             $"Damage: {currentLevelData.Damage} -> {nextLevelData.Damage}\n" +
             $"Range: {currentLevelData.Range} -> {nextLevelData.Range}\n" +
-            $"Fire Rate: {currentLevelData.FireRate} -> {nextLevelData.FireRate}\n";
+            $"Fire Rate: {currentLevelData.FireRate}/s -> {nextLevelData.FireRate}/s\n";
 
         ResourceCost[] cost = nextLevelData.UpgradeCosts;
 
@@ -63,6 +63,13 @@ public class TowerUpgrade : MonoBehaviour {
                     costImage.sprite = resourceCost.ResourceMaterial._sprite;
                 }
             }
+        }
+
+        if (Inventory.Instance.HasEnoughResources(_tower.TowerLevelData.TowerLevels[_tower.CurrentLevel].UpgradeCosts)) {
+            _upgradeButton.interactable = true;
+        } 
+        else {
+            _upgradeButton.interactable = false;    
         }
     }
 

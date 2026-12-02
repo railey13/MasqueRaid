@@ -106,7 +106,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b11a3ddbe118bc43a8ee46a0bbca178, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TargetableObjects
-  _health: 5
+  _health: 4
   _dropPrefab: {fileID: 3104794964261446467, guid: b9f06d69fb7bef84b96b6867bcbad8fd, type: 3}
   _maxDropCount: 5
   _drop: {fileID: 11400000, guid: 0fd0fa736b5fdd7479ff997b80811696, type: 2}
@@ -164,7 +164,7 @@ Rigidbody2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4373127422876235532}
-  m_BodyType: 2
+  m_BodyType: 1
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0

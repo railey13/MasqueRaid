@@ -106,7 +106,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b11a3ddbe118bc43a8ee46a0bbca178, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TargetableObjects
-  _health: 7
+  _health: 6
   _dropPrefab: {fileID: 3104794964261446467, guid: b9f06d69fb7bef84b96b6867bcbad8fd, type: 3}
   _maxDropCount: 3
   _drop: {fileID: 11400000, guid: ba5c875648d36f14e9d55f9856cf6953, type: 2}
