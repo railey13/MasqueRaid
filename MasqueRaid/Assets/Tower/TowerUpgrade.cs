@@ -19,6 +19,8 @@ public class TowerUpgrade : MonoBehaviour {
         foreach (GameObject row in _upgradeRequirements)
             row.SetActive(false);
 
+        _upgradeButton.GetComponentInChildren<TextMeshProUGUI>().text = "Upgrade";
+
         if (_tower == null) {
             _label.text = "";
             _upgradeDetail.text = "";
