@@ -26,6 +26,8 @@ public class TowerUpgrade : MonoBehaviour
             row.SetActive(false);
         }
 
+        _upgradeButton.GetComponentInChildren<TextMeshProUGUI>().text = "Upgrade";
+
         if (_tower == null)
         {
             _label.text = "";
