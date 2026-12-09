@@ -17,29 +17,25 @@ MonoBehaviour:
     _amount: 10
   - _material: {fileID: 11400000, guid: ba5c875648d36f14e9d55f9856cf6953, type: 2}
     _amount: 12
-  - _material: {fileID: 11400000, guid: 0bd979fc92025394aa1a68861eb37b1f, type: 2}
-    _amount: 15
   _towerPrefab: {fileID: 2291137499441317665, guid: ff075721a2a668f41af267d99a4d72d8, type: 3}
   _towerLevels:
   - _damage: 20
     _health: 300
-    _range: 0
-    _fireRate: 0
+    _range: 1
+    _fireRate: 1
     _upgradeCosts:
     - _material: {fileID: 11400000, guid: 0fd0fa736b5fdd7479ff997b80811696, type: 2}
       _amount: 10
     - _material: {fileID: 11400000, guid: ba5c875648d36f14e9d55f9856cf6953, type: 2}
       _amount: 12
-    - _material: {fileID: 11400000, guid: 0bd979fc92025394aa1a68861eb37b1f, type: 2}
-      _amount: 20
     _sprite: {fileID: 71143971017686302, guid: 93757ab6bc032524ca12947aeba2b3a7, type: 3}
     _bulletCount: 4
-    _orbitRadius: 10
-    _orbitSpeed: 10
-    _orbitDuration: 5
-    _releaseSpeed: 15
+    _orbitRadius: 0.5
+    _orbitSpeed: 151
+    _orbitDuration: 2
+    _releaseSpeed: 2
     _spawnInterval: 3
-    _projectileSize: 5
+    _projectileSize: 3
   - _damage: 30
     _health: 400
     _range: 0
@@ -49,8 +45,6 @@ MonoBehaviour:
       _amount: 12
     - _material: {fileID: 11400000, guid: ba5c875648d36f14e9d55f9856cf6953, type: 2}
       _amount: 15
-    - _material: {fileID: 11400000, guid: 0bd979fc92025394aa1a68861eb37b1f, type: 2}
-      _amount: 25
     _sprite: {fileID: 71143971017686302, guid: 93757ab6bc032524ca12947aeba2b3a7, type: 3}
     _bulletCount: 6
     _orbitRadius: 20

@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 7176073746594629337}
   m_Layer: 0
   m_Name: EnergyField
-  m_TagString: Untagged
+  m_TagString: Tower Projectile
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -175,3 +175,4 @@ MonoBehaviour:
   _releaseSpeed: 5
   _lifespan: 5
   _enemyTag: Enemy
+  _damage: 10

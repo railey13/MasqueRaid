@@ -10,15 +10,17 @@ public class OrbitingBullet : MonoBehaviour
 
     [Header("Release Settings")]
     [SerializeField] private float _releaseSpeed = 5f;
-    [SerializeField] private float _lifespan = 5f;
+    [SerializeField] private float _lifespan = 10f;
 
     [Header("Collision Settings")]
-    [SerializeField] private string _enemyTag = "Enemies";
+    [SerializeField] private string _enemyTag = "Enemy";
+    [SerializeField] private float _damage = 10f;
 
     private Transform _tower;
     private float _currentAngle;
     private float _orbitTimer;
     private bool _released;
+
     private Rigidbody2D _rb;
 
     private void Awake()
@@ -26,11 +28,21 @@ public class OrbitingBullet : MonoBehaviour
         _rb = GetComponent<Rigidbody2D>();
     }
 
-    public void Initialize(Transform tower, float startingAngle, float orbitRadius)
+    public void Initialize(
+        Transform tower,
+        float startingAngle,
+        float orbitRadius,
+        float orbitSpeed,
+        float orbitDuration,
+        float releaseSpeed)
     {
-        _orbitRadius = orbitRadius;
         _tower = tower;
         _currentAngle = startingAngle;
+
+        _orbitRadius = orbitRadius;
+        _orbitSpeed = orbitSpeed;
+        _orbitDuration = orbitDuration;
+        _releaseSpeed = releaseSpeed;
 
         Vector2 offset = new Vector2(
             Mathf.Cos(_currentAngle * Mathf.Deg2Rad),
@@ -80,7 +92,16 @@ public class OrbitingBullet : MonoBehaviour
     {
         if (other.CompareTag(_enemyTag))
         {
-            Debug.Log("Orbiting bullet hit an enemy!");
+            EnemyHealthController enemyHealth =
+                other.GetComponent<EnemyHealthController>();
+
+            if (enemyHealth != null)
+            {
+                enemyHealth.enemyTakesDamage(_damage);
+
+                Debug.Log("Orbiting bullet dealt " + _damage + " damage!");
+            }
+
             Destroy(gameObject);
         }
     }
