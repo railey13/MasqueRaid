@@ -29,7 +29,7 @@ public class WaveSpawner : MonoBehaviour
 
     //Wave Counting
     private Wave currentWave;
-    private int currentWaveNum;
+    private int currentWaveNum = -1;
 
     //Enemy Counting
     private int enemyCounter;
@@ -68,29 +68,28 @@ public class WaveSpawner : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        currentWave = waves[currentWaveNum];
-        SpawnWave();
-
-        waveTimer = timerScript.returnWaveCounter();
-
-        GameObject[] totalEnemies = GameObject.FindGameObjectsWithTag("Enemy");
-        enemyCounter = totalEnemies.Length;
-        enemyCounterText.text = string.Format("Enemies Left: {0}", enemyCounter);
+        //GameObject[] totalEnemies = GameObject.FindGameObjectsWithTag("Enemy");
+        //enemyCounter = totalEnemies.Length;
+        //enemyCounterText.text = string.Format("Enemies Left: {0}", enemyCounter);
 
         /*
          * should guarantee that next wave activates REGARDLESS of how many enemies
          * in the current wave are still alive
         */
-        if (currentWaveNum < waveTimer)
-        {
-            currentWaveNum++;
-            SpawnWave();
 
-            if (timerScript.isFinalWave())
-            {
-                currentWaveNum = waveTimer;
+        waveTimer = timerScript.returnWaveCounter();
+        int waveIndex = waveTimer - 1; // index starts at 0
 
+        if (waveIndex >= 0 && waveIndex < waves.Length) {
+            if (currentWaveNum !=  waveIndex) {
+                currentWaveNum = waveIndex;
+                currentWave = waves[currentWaveNum];
+
+                canSpawn = true;
+                nextSpawnTime = 0.0f;
             }
         }
+
+        SpawnWave();
     }
 }
