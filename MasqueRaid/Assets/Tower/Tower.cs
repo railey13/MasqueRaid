@@ -5,6 +5,7 @@ public class Tower : MonoBehaviour, ITakeDamage
 {
     [Header("Targeting")]
     private float _range;
+    [SerializeField] private TowerType _towerType;
     [SerializeField] private string _enemyTag = "Enemies";
     [SerializeField] private Transform _firePoint;
     [SerializeField] private GameObject _bulletPrefab;
@@ -170,4 +171,10 @@ public class Tower : MonoBehaviour, ITakeDamage
     }
 
 
+}
+
+public enum TowerType {
+    Shoot,
+    Field,
+    Orbit
 }
