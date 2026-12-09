@@ -10,6 +10,23 @@ public class TowerLevelData
     [SerializeField] private ResourceCost[] _upgradeCosts;
     [SerializeField] private Sprite _sprite;
 
+
+    [SerializeField] private int _bulletCount;
+    [SerializeField] private float _orbitRadius;
+    [SerializeField] private float _orbitSpeed;
+    [SerializeField] private float _orbitDuration;
+    [SerializeField] private float _releaseSpeed;
+    [SerializeField] private float _spawnInterval;
+    [SerializeField] private float _projectileSize;
+
+    public int BulletCount => _bulletCount;
+    public float OrbitRadius => _orbitRadius;
+    public float OrbitSpeed => _orbitSpeed;
+    public float OrbitDuration => _orbitDuration;
+    public float ReleaseSpeed => _releaseSpeed;
+    public float SpawnInterval => _spawnInterval;
+    public float ProjectileSize => _projectileSize;
+
     public int Damage
     {
         get { return _damage; }
