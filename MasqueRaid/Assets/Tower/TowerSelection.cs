@@ -43,7 +43,6 @@ public class TowerSelection : MonoBehaviour
             Tower tower = hit.collider.transform.root.GetComponent<Tower>();
             if (tower != null) {
                 _selectedTower = tower;
-                _towerInfo.text = "Tower - Lvl. " + _selectedTower.CurrentLevel;
                 _towerMenuPanel.SetActive(true);
                 UpdateTowerUI();
 
@@ -77,6 +76,7 @@ public class TowerSelection : MonoBehaviour
     private void UpdateTowerUI() {
         _towerUpgrade.UpdateUpgradeUI(_selectedTower);
         _towerRepair.UpdateRepairUI(_selectedTower);
+        _towerInfo.text = "Tower - Lvl. " + _selectedTower.CurrentLevel;
     }
 
     public void CloseWindow() {

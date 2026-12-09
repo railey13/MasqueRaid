@@ -17,6 +17,7 @@ public class Inventory : MonoBehaviour {
     [Header("Debug")]
     [SerializeField] private ScriptableDrops wood;
     [SerializeField] private ScriptableDrops stone;
+    [SerializeField] private ScriptableDrops metal;
 
     public void Awake() {
         if (Instance == null) {
@@ -30,6 +31,7 @@ public class Inventory : MonoBehaviour {
     public void DebugAddResource() {
         AddItem(stone, 99);
         AddItem(wood, 99);
+        AddItem(metal, 99);
        
     }
 
