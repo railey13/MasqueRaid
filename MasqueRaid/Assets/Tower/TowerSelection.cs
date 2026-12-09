@@ -95,6 +95,7 @@ public class TowerSelection : MonoBehaviour
     {
         _towerUpgrade.UpdateUpgradeUI(_selectedTower);
         _towerRepair.UpdateRepairUI(_selectedTower);
+        _towerInfo.text = "Tower - Lvl. " + _selectedTower.CurrentLevel;
     }
 
     public void CloseWindow()

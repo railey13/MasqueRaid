@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 using TMPro;
+using UnityEngine.UI;
 
 [System.Serializable]
 
@@ -38,6 +39,8 @@ public class WaveSpawner : MonoBehaviour
     //Enemy Counter UI
     [SerializeField] TextMeshProUGUI enemyCounterText;
 
+    [SerializeField] private GameObject _gameOverSceen;
+    [SerializeField] private Text _gameOverText;
     private void Start()
     {
         enemyCounter = 0;
@@ -51,6 +54,18 @@ public class WaveSpawner : MonoBehaviour
             GameObject randomEnemy = currentWave.enemyTypes[Random.Range(0, currentWave.enemyTypes.Length)]; //this doesn't work
             Transform randomPoint = spawnPoints[Random.Range(0, spawnPoints.Length)]; //this works
             Instantiate(randomEnemy, randomPoint.position, Quaternion.identity);
+
+            
+            // if there are leftover enemies from previous wave, spawn one of them
+            if (currentWaveNum > 0) {
+                Wave prevWwave = waves[currentWaveNum - 1];
+                if (prevWwave.noOfEnemies > 0) {
+                    GameObject leftOverEnemy = prevWwave.enemyTypes[Random.Range(0, prevWwave.enemyTypes.Length)];
+                    Transform randomPos = spawnPoints[Random.Range(0, spawnPoints.Length)]; 
+                    Instantiate(leftOverEnemy, randomPos.position, Quaternion.identity);
+                    prevWwave.noOfEnemies--;
+                }
+            }
 
             currentWave.noOfEnemies--;
             //variety in enemy spawn rate per wave
@@ -82,6 +97,7 @@ public class WaveSpawner : MonoBehaviour
 
         if (waveIndex >= 0 && waveIndex < waves.Length) {
             if (currentWaveNum !=  waveIndex) {
+
                 currentWaveNum = waveIndex;
                 currentWave = waves[currentWaveNum];
 
