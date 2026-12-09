@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 7677204395983299304}
   - component: {fileID: -7802365881241656639}
   - component: {fileID: -3687422343671070409}
+  - component: {fileID: 7176073746594629337}
   m_Layer: 0
   m_Name: EnergyField
   m_TagString: Untagged
@@ -123,7 +124,7 @@ CircleCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -156,3 +157,21 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 0
+--- !u!114 &7176073746594629337
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 86881186649041850}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 403be182354d279409116f7a96a09629, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OrbitingBullet
+  _orbitRadius: 1.5
+  _orbitSpeed: 180
+  _orbitDuration: 3
+  _releaseSpeed: 5
+  _lifespan: 5
+  _enemyTag: Enemy
