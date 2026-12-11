@@ -82,13 +82,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f99947d94cc87874faa2d01c8312b04b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
-  _playerMaxHealth: 50
-  _playerHealth: 50
+  _playerMaxHealth: 10000
+  _playerHealth: 10000
   _fireRate: 1
   _projectileDmg: 1
   _projectile: {fileID: 6067086978133894195, guid: d13279bb810dfbb4ca2a3f7cefd917c0, type: 3}
   _anchorPos: {fileID: 4291139407631793528}
   _healthBar: {fileID: 0}
+  GameOver: {fileID: 0}
+  GameOverText: {fileID: 0}
 --- !u!114 &7089417358964137995
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -106,6 +108,10 @@ MonoBehaviour:
   _playerSprite: {fileID: 2710158415439834662}
   _cam: {fileID: 8039022288682379116}
   _pointerAnchor: {fileID: 2080492211716679520}
+  SpawnLocation: {fileID: 1446918738901488224}
+  _towers:
+  - {fileID: 5567551743983489436, guid: d256cc26730021840a95ac8d6143df1e, type: 3}
+  - {fileID: 5567551743983489436, guid: d256cc26730021840a95ac8d6143df1e, type: 3}
   _playerSpeed: 5
 --- !u!50 &7408243006557488168
 Rigidbody2D:
@@ -168,7 +174,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.040639162, y: -0.2902764}
+  m_Offset: {x: -0.040639162, y: -0.032825828}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -178,7 +184,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.5921638, y: 2.393328}
+  m_Size: {x: 1.5921638, y: 2.3933284}
   m_EdgeRadius: 0
 --- !u!1 &7517130326801477586
 GameObject:
@@ -209,7 +215,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 10, y: 10, z: 10}
+  m_LocalScale: {x: 3, y: 3, z: 3}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1446918738901488224}
@@ -263,7 +269,7 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 21ae12909dfa64464820da55fc494021, type: 3}
+  m_Sprite: {fileID: -3143155809444071264, guid: 0772421195ea7df48a52c2df5b847b08, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

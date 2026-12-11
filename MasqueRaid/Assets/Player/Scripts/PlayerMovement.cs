@@ -82,10 +82,10 @@ public class PlayerMovement : MonoBehaviour {
 
 
         if (direction.x >= Vector2.right.x) {
-            _playerSprite.flipX = false;
+            _playerSprite.flipX = true;
         }
         else if (direction.x <= Vector2.left.x) {
-            _playerSprite.flipX = true;
+            _playerSprite.flipX = false;
         }
     }
 

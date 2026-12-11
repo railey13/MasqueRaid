@@ -12,6 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ec931d678e168174b881c22a9eefc918, type: 3}
   m_Name: Log
   m_EditorClassIdentifier: Assembly-CSharp::ScriptableDrops
-  _amount: 0
   _resourceType: 0
   _sprite: {fileID: 21300524, guid: 95d22684aba5646d79a26b3287a692b6, type: 3}
