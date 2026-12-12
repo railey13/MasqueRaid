@@ -24,7 +24,14 @@ MonoBehaviour:
     _upgradeCosts:
     - _material: {fileID: 11400000, guid: 0fd0fa736b5fdd7479ff997b80811696, type: 2}
       _amount: 4
-    _sprite: {fileID: -8718737289477315493, guid: 24e95218f1b943347a64aa2313bfeb9d, type: 3}
+    _sprite: {fileID: -3976814038400467856, guid: 23abf066bdc5604479bea8d3734d9236, type: 3}
+    _bulletCount: 0
+    _orbitRadius: 0
+    _orbitSpeed: 0
+    _orbitDuration: 0
+    _releaseSpeed: 0
+    _spawnInterval: 0
+    _projectileSize: 0
   - _damage: 3
     _health: 75
     _range: 10
@@ -34,7 +41,14 @@ MonoBehaviour:
       _amount: 4
     - _material: {fileID: 11400000, guid: ba5c875648d36f14e9d55f9856cf6953, type: 2}
       _amount: 2
-    _sprite: {fileID: 8957324059118975939, guid: fc5c992dfc6984044ab77e6dce1061b4, type: 3}
+    _sprite: {fileID: -3976814038400467856, guid: 23abf066bdc5604479bea8d3734d9236, type: 3}
+    _bulletCount: 0
+    _orbitRadius: 0
+    _orbitSpeed: 0
+    _orbitDuration: 0
+    _releaseSpeed: 0
+    _spawnInterval: 0
+    _projectileSize: 0
   - _damage: 3
     _health: 100
     _range: 15
@@ -46,4 +60,11 @@ MonoBehaviour:
       _amount: 3
     - _material: {fileID: 11400000, guid: 0bd979fc92025394aa1a68861eb37b1f, type: 2}
       _amount: 4
-    _sprite: {fileID: 8957324059118975939, guid: fc5c992dfc6984044ab77e6dce1061b4, type: 3}
+    _sprite: {fileID: -3976814038400467856, guid: 23abf066bdc5604479bea8d3734d9236, type: 3}
+    _bulletCount: 0
+    _orbitRadius: 0
+    _orbitSpeed: 0
+    _orbitDuration: 0
+    _releaseSpeed: 0
+    _spawnInterval: 0
+    _projectileSize: 0

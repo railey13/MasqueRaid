@@ -59,7 +59,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 18.86008, y: 2.36893, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 2, y: 1.5, z: 1.5}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7045802317179664079}
@@ -78,10 +78,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d64d9a14fe4587246b95d4fe5652d682, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tower
+  _towerLevelData: {fileID: 11400000, guid: 963227565e7f7be4cb7fcb09324cb51a, type: 2}
+  _towerType: 0
   _enemyTag: Enemy
   _firePoint: {fileID: 7045802317179664079}
   _bulletPrefab: {fileID: 1660408632710428919, guid: 6b7b074bd4ba7fb4eb545b597c3cffd7, type: 3}
-  _towerLevelData: {fileID: 11400000, guid: 963227565e7f7be4cb7fcb09324cb51a, type: 2}
 --- !u!212 &5197634508521959269
 SpriteRenderer:
   serializedVersion: 2
@@ -131,7 +132,7 @@ SpriteRenderer:
   m_SortingLayer: 7
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -8718737289477315493, guid: 24e95218f1b943347a64aa2313bfeb9d, type: 3}
+  m_Sprite: {fileID: -3976814038400467856, guid: 23abf066bdc5604479bea8d3734d9236, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -207,7 +208,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0.009272635, y: 0.002439022}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -217,5 +218,5 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 0.83308566, y: 0.6195195}
   m_EdgeRadius: 0
